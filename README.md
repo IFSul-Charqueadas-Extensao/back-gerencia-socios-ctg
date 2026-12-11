@@ -189,7 +189,7 @@ php -S localhost:8000 index.php
 | `/api/socios/:id`                 | GET     | Busca 1 socio por id.                                        |
 | `/api/socios`                     | POST    | Adiciona o socio.                                            |
 | `/api/socios/:id`                 | PUT     | Atualiza os dados do socio especifico (por id).              |
-| `/api/socios/:id`                 | DELETE  | Deleta um socio.                                             |
+| `/api/socios/:id`                 | DELETE  | Exclusão total do sócio (dependentes, mensalidades, pagamentos e cartões). **(admin)** |
 | `/api/pagamentos`                 | GET     | Mostra a lista com todos os pagamentos.                      |
 | `/api/pagamentos/:id`             | GET     | Busca 1 socio por id'                                        |
 | `/api/pagamentos`                 | POST    | Adiciona um pagamento.                                       |

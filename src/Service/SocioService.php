@@ -46,6 +46,10 @@ class SocioService
     }
 
     public function delete(int $id): void {
+        if (!$this->findById($id)) {
+            throw new APIException("Sócio não encontrado!", 404);
+        }
+
         $this->socioRepository->delete($id);
     }
 

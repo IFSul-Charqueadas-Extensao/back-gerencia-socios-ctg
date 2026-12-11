@@ -50,6 +50,7 @@ class Permissao
     //recursos visíveis apenas para o admin, inclusive na leitura
     private const SOMENTE_ADMIN = ['usuarios'];
 
+    private const EXCLUSAO_SOMENTE_ADMIN = ['socios'];
     //métodos HTTP que apenas leem dados
     private const METODOS_LEITURA = ['GET', 'OPTIONS'];
 
@@ -96,6 +97,17 @@ class Permissao
         if (!self::podeEscrever($role, $recurso)) {
             throw new APIException(
                 "Seu perfil não permite alterar o recurso '{$recurso}'!",
+                403
+            );
+        }
+
+        if (
+            $request->getMethod() === 'DELETE'
+            && in_array($recurso, self::EXCLUSAO_SOMENTE_ADMIN, true)
+            && $role !== 'admin'
+        ) {
+            throw new APIException(
+                "Somente o administrador pode excluir '{$recurso}'!",
                 403
             );
         }

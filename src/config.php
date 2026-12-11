@@ -51,6 +51,11 @@ set_exception_handler('exceptionHandler');
 
 function handleError($severity, $message, $file, $line)
 {
+    if ($severity & (E_DEPRECATED | E_USER_DEPRECATED)) {
+        error_log("Deprecated: $message em $file:$line");
+        return true;
+    }
+
     throw new ErrorException($message, 0, $severity, $file, $line);
 }
 

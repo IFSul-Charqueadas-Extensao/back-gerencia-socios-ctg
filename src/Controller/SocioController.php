@@ -130,10 +130,10 @@ class SocioController{
                     throw new APIException("ID é obrigatório!", 400);
                 }
 
-                $this->socioService->delete($id);
+                $this->socioService->delete((int)$id);
 
                 Response::send([
-                    "message" => "Sócio excluído com sucesso"
+                    "message" => "Sócio e todos os dados vinculados foram excluídos com sucesso"
                 ]);
 
                 break;

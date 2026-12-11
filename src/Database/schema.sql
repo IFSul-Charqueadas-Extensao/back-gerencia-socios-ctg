@@ -35,8 +35,8 @@ CREATE TABLE `dependentes` (
 CREATE TABLE `categorias` (
   `id` integer PRIMARY KEY AUTO_INCREMENT,
   `nome` varchar(255) COMMENT 'Ex: Mirim, Juvenil, Adulta',
-  `valor_sociedade` decimal,
-  `valor_instrutor` decimal
+  `valor_sociedade` decimal(10,2),
+  `valor_instrutor` decimal(10,2)
 );
 
 CREATE TABLE `mensalidades` (
@@ -45,7 +45,7 @@ CREATE TABLE `mensalidades` (
   `dependente_id` integer,
   `mes` integer,
   `ano` integer,
-  `valor` decimal,
+  `valor` decimal(10,2),
   `status` ENUM ('Pendente', 'Pago', 'Atrasado') DEFAULT 'Pendente',
   `data_vencimento` date
 );
@@ -55,8 +55,8 @@ CREATE TABLE `pagamentos` (
   `mensalidade_id` integer,
   `data_pagamento` date,
   `forma_pagamento` varchar(255),
-  `valor_pago` decimal,
-  `multa_juros_aplicados` decimal
+  `valor_pago` decimal(10,2),
+  `multa_juros_aplicados` decimal(10,2)
 );
 
 CREATE TABLE `cartao_tradicionalista` (
@@ -67,14 +67,12 @@ CREATE TABLE `cartao_tradicionalista` (
   `matricula` varchar(20),
   `data_validade` date,
   `pago` boolean,
-  `valor` decimal
+  `valor` decimal(10,2)
 );
 
 ALTER TABLE `socios` ADD FOREIGN KEY (`categoria_id`) REFERENCES `categorias` (`id`);
 
 ALTER TABLE `dependentes` ADD FOREIGN KEY (`socio_titular_id`) REFERENCES `socios` (`id`) ON DELETE CASCADE;
-
-ALTER TABLE `dependentes` ADD FOREIGN KEY (`categoria_id`) REFERENCES `categorias` (`id`);
 
 ALTER TABLE `mensalidades` ADD FOREIGN KEY (`socio_id`) REFERENCES `socios` (`id`);
 
@@ -127,3 +125,46 @@ CREATE TABLE `verificacao_tentativas` (
   `tentativa_em` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   KEY `idx_verificacao_ip_data` (`ip_hash`, `tentativa_em`)
 );
+
+
+-- ============================================================
+-- Vendas da Copa e Gestão de Recursos
+-- (mesmas tabelas de src/Database/migrations/002_vendas_copa.sql e
+--  006_gestao_recursos.sql, aqui para instalações do zero.
+--  O deploy aplica todas as migrations; o ambiente local, não.
+--  Sem estas tabelas, /api/copa e /api/gestao-recursos dão erro 500.)
+-- ============================================================
+
+CREATE TABLE IF NOT EXISTS `vendas_copa` (
+    `id` INT AUTO_INCREMENT PRIMARY KEY,
+    `produto` VARCHAR(150) NOT NULL,
+    `valor` DECIMAL(10,2) NOT NULL,
+    `forma_pagamento` ENUM(
+        'Dinheiro',
+        'Pix',
+        'Cartão'
+    ) NOT NULL,
+    `data_venda` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    INDEX `idx_vendas_copa_data` (`data_venda`),
+    INDEX `idx_vendas_copa_pagamento` (`forma_pagamento`)
+) ENGINE=InnoDB
+  DEFAULT CHARSET=utf8mb4
+  COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `gestao_recursos` (
+    `id` INT AUTO_INCREMENT PRIMARY KEY,
+    `descricao` VARCHAR(255) NOT NULL,
+    `valor` DECIMAL(10,2) NOT NULL,
+    `forma_pagamento` ENUM(
+        'Dinheiro',
+        'Pix',
+        'Cartão'
+    ) NOT NULL,
+    `data` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    INDEX `idx_gestao_recursos_data` (`data`),
+    INDEX `idx_gestao_recursos_pagamento` (`forma_pagamento`)
+) ENGINE=InnoDB
+  DEFAULT CHARSET=utf8mb4
+  COLLATE=utf8mb4_unicode_ci;

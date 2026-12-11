@@ -180,10 +180,59 @@ class SocioRepository
         ]);
     }
 
+    // Exclusão TOTAL do sócio: remove também tudo que depende dele
     public function delete(int $id): void
     {
-        $stmt = $this->connection->prepare("DELETE FROM socios WHERE id = :id");
-        $stmt->execute([':id' => $id]);
+        // subconsulta com os dependentes do sócio (mensalidades e cartões
+        // de dependentes também pertencem ao sócio titular)
+        $dependentesDoSocio = "SELECT id FROM dependentes WHERE socio_titular_id = ?";
+
+        $comandos = [
+            // 1. pagamentos das mensalidades do sócio e de seus dependentes
+            [
+                "DELETE FROM pagamentos
+                 WHERE mensalidade_id IN (
+                     SELECT id FROM mensalidades
+                     WHERE socio_id = ?
+                        OR dependente_id IN ($dependentesDoSocio)
+                 )",
+                2
+            ],
+            // 2. mensalidades do sócio e de seus dependentes
+            [
+                "DELETE FROM mensalidades
+                 WHERE socio_id = ?
+                    OR dependente_id IN ($dependentesDoSocio)",
+                2
+            ],
+            // 3. cartões tradicionalistas do sócio e de seus dependentes
+            [
+                "DELETE FROM cartao_tradicionalista
+                 WHERE socio_id = ?
+                    OR dependente_id IN ($dependentesDoSocio)",
+                2
+            ],
+            // 4. dependentes
+            ["DELETE FROM dependentes WHERE socio_titular_id = ?", 1],
+            // 5. o próprio sócio
+            ["DELETE FROM socios WHERE id = ?", 1],
+        ];
+
+        $this->connection->beginTransaction();
+
+        try {
+            foreach ($comandos as [$sql, $qtdParametros]) {
+                // placeholders posicionais: o mesmo id é repassado uma vez por "?"
+                $this->connection->prepare($sql)->execute(array_fill(0, $qtdParametros, $id));
+            }
+
+            $this->connection->commit();
+        } catch (\Throwable $e) {
+            if ($this->connection->inTransaction()) {
+                $this->connection->rollBack();
+            }
+            throw $e;
+        }
     }
 
     private function mapRow(array $row): Socio
