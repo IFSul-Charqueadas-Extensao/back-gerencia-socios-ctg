@@ -15,7 +15,7 @@ Quatro perfis:
 | Perfil | Pode alterar |
 |---|---|
 | `admin` | tudo, inclusive os usuários do sistema |
-| `socios` | sócios, dependentes, categorias e cartão tradicionalista |
+| `socios` | sócios, dependentes, categorias e comprovante de vínculo |
 | `financeiro` | mensalidades e pagamentos |
 | `consulta` | nada — apenas visualiza |
 

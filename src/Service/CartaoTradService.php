@@ -81,7 +81,7 @@ class CartaoTradService
     {
         if (empty($socio->getFoto())) {
             throw new APIException(
-                "O sócio precisa ter uma foto cadastrada para gerar o Cartão Tradicionalista.",
+                "O sócio precisa ter uma foto cadastrada para gerar o Comprovante de Vínculo.",
                 422
             );
         }

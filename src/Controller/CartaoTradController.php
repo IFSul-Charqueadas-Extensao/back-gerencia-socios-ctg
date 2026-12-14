@@ -109,7 +109,7 @@ class CartaoTradController {
         }
 
         header('Content-Type: application/pdf');
-        header('Content-Disposition: inline; filename="cartao-tradicionalista-' . $cartaoId . '.pdf"');
+        header('Content-Disposition: inline; filename="comprovante-de-vinculo-' . $cartaoId . '.pdf"');
         header('Content-Length: ' . strlen($pdfContent));
         header('Cache-Control: private, max-age=0, must-revalidate');
         header('Pragma: public');

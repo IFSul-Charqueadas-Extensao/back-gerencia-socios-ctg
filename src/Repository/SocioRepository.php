@@ -205,7 +205,7 @@ class SocioRepository
                     OR dependente_id IN ($dependentesDoSocio)",
                 2
             ],
-            // 3. cartões tradicionalistas do sócio e de seus dependentes
+            // 3. comprovantes de vínculo do sócio e de seus dependentes
             [
                 "DELETE FROM cartao_tradicionalista
                  WHERE socio_id = ?

@@ -72,7 +72,7 @@ INSERT INTO pagamentos (id, mensalidade_id, data_pagamento, forma_pagamento, val
 (8, 11, '2026-01-20', 'Dinheiro', 50.00, 0.00),
 (9, 13, '2026-01-29', 'Cartao', 75.00, 0.00);
 
--- Insert Cartão Tradicionalista
+-- Insert Comprovante de Vínculo
 INSERT INTO cartao_tradicionalista (id, socio_id, dependente_id, data_solicitacao, pago, valor) VALUES
 (1, 1, NULL, '2026-02-01', 1, 50.00),
 (2, 1, 1, '2026-02-05', 0, 25.00),

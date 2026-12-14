@@ -45,7 +45,7 @@ composer install
 
 Esse comando lê o arquivo `composer.json` e baixa para a pasta `vendor/` todas as
 bibliotecas usadas pelo backend (por exemplo, geração de PDF, código de
-barras e QR Code do cartão tradicionalista).
+barras e QR Code do comprovante de vínculo).
 
 > A pasta `vendor/` nunca deve ser commitada, ela já está no `.gitignore`.
 > Rode `composer install` de novo sempre que puxar mudanças que alterem o
@@ -189,7 +189,7 @@ php -S localhost:8000 index.php
 | `/api/socios/:id`                 | GET     | Busca 1 socio por id.                                        |
 | `/api/socios`                     | POST    | Adiciona o socio.                                            |
 | `/api/socios/:id`                 | PUT     | Atualiza os dados do socio especifico (por id).              |
-| `/api/socios/:id`                 | DELETE  | Exclusão total do sócio (dependentes, mensalidades, pagamentos e cartões). **(admin)** |
+| `/api/socios/:id`                 | DELETE  | Deleta um socio.                                             |
 | `/api/pagamentos`                 | GET     | Mostra a lista com todos os pagamentos.                      |
 | `/api/pagamentos/:id`             | GET     | Busca 1 socio por id'                                        |
 | `/api/pagamentos`                 | POST    | Adiciona um pagamento.                                       |
